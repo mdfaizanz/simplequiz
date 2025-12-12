@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-floating-icons" id="backgroundIcons"></div>
+    <main class="quiz-container">
+        <div class="quiz-card">
+            <div id="setupScreen">
+                <div class="navbtns" style="display: flex; align-items: center; justify-content: space-between;">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme"
+                        title="Toggle theme">🌙</button>
+                    <div class="info-sound-btns">
+                        <button class="sound" id="soundBtn"><i class="fa-solid fa-volume-high"
+                                id="soundIcon"></i></button>
+                        <button class="info" id="infoBtn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                        <div id="infoBox" class="info-box hidden">
+                            <ul style="display: flex; flex-direction: column; margin-top: 10px;">
+                                <a href="#">Language</a>
+                                <a href="#">About US</a>
+                                <a href="#">Setting</a>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="quiz-header">
+                    <h1 class="quiz-title" id="quizTitle">
+                        Mighty Quiz
+                    </h1>
+                    <p class="quiz-subtitle" id="quizSubtitle">Test Your knowledge</p>
+                </div>
+                <div class="categories">
+                    <h2 class="category-title">Choose a Category</h2>
+                    <div class="categories-grid">
+                        <div class="category-card" data-category="science">
+                            <div class="category-icon">
+                                🔬
+                            </div>
+                            <p class="category-name">Science</p>
+                        </div>
+                        <div class="category-card" data-category="geography">
+                            <div class="category-icon">
+                                🌍
+                            </div>
+                            <p class="category-name">Geography</p>
+                        </div>
+                        <div class="category-card" data-category="history">
+                            <div class="category-icon">
+                                📜
+                            </div>
+                            <p class="category-name">History</p>
+                        </div>
+                        <div class="category-card" data-category="currentAffairs">
+                            <div class="category-icon">
+                                📰
+                            </div>
+                            <p class="category-name">Current Affairs</p>
+                        </div>
+                        <div class="category-card" data-category="technology">
+                            <div class="category-icon">
+                                💻
+                            </div>
+                            <p class="category-name">Technology</p>
+                        </div>
+                        <div class="category-card" data-category="art">
+                            <div class="category-icon">
+                                🎨
+                            </div>
+                            <p class="category-name">Art</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="difficulty-section">
+                    <h2 class="difficulty-title">
+                        Select Difficulty
+                    </h2>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="easy">Easy</button>
+                        <button class="difficulty-btn" data-difficulty="medium">Medium</button>
+                        <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                    </div>
+                </div>
+                <button class="start-btn" id="startBtn" disabled>
+                    <span id="startBtn-Text">Start Quiz</span>
+                </button>
+            </div>
+            <div id="quizScreen" class="hidden">
+                <button class="back-icon" id="backIcon">
+                    ←
+                </button>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="question-image" id="questionImg">
+
+                </div>
+
+
+                <div class="questions-header">
+                    <span class="question-no" id="questionNumber">Question 1 out of 10</span>
+                    <span class="display-score" id="displayScore">Score: 0</span>
+                </div>
+                <div class="question-container">
+                    <div class="question-Text" id="questionText"></div>
+                    <div class="answers-grid" id="answersGrid"></div>
+                    <button id="nextBtn" class="next-btn">Next Question</button>
+                </div>
+
+
+            </div>
+            <div id="result" class="hidden">
+                <div class="result-conatainer">
+                    <div class="result-icon" id="resultIcon">
+                        🎉
+                    </div>
+                    <h2 class="result-title">Quiz Complete!</h2>
+                    <p class="result-score" id="resultScore">Score: 0/20</p>
+                    <p class="result-message" id="resultMessage">Great Effort!</p>
+                    <button class="restart-btn" id="restartBtn">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="music/quizBgMusic.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="clickSound" preload="auto">
+        <source src="music/click.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="correctSound" preload="auto">
+        <source src="music/right.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="wrongSound" preload="auto">
+        <source src="music/wrong.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="winSound" preload="auto">
+        <source src="music/win.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
