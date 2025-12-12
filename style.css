@@ -525,14 +525,15 @@ body {
 }
 
 /* Extra small phones */
-@media (max-width: 420px) {
-    html { font-size: 14px; }
-    .quiz-card { padding: 20px; }
+@media (max-width: 520px) {
+    html { font-size: 12px; }
+    .quiz-card { padding: 22px; }
     .quiz-title { font-size: clamp(18px, 8vw, 28px); }
     .question-Text { font-size: 18px; }
     .answer-btn { padding: 12px 14px; font-size: 14px; }
     .start-btn, .next-btn { padding: 12px; font-size: 15px; }
     .category-icon { font-size: 32px; }
+    .categories-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
 }
 
 /* Utilities for two-column answers on wide screens */
